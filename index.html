@@ -79,15 +79,31 @@ nav {
 }
 
 .nav-links a {
+  position: relative;
   color: #cccccc;
   font-size: 14px;
-  transition: .3s;
+  transition: color 0.3s ease;
 }
 
 .nav-links a:hover {
   color: var(--red);
 }
 
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 2px;
+  background: var(--red);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
 .menu-btn {
   display: none;
   color: white;
@@ -102,15 +118,26 @@ nav {
 /* HERO */
 
 .hero {
-  min-height: 620px;
+  min-height: 680px;
   display: flex;
   align-items: center;
   text-align: center;
-  background:
-    radial-gradient(ellipse at 50% 45%,
-    rgba(180,20,35,.23), transparent 65%);
-}
+  position: relative;
+  overflow: hidden;
 
+  background:
+    radial-gradient(
+      circle at 50% 45%,
+      rgba(237, 38, 56, 0.28),
+      transparent 55%
+    ),
+    linear-gradient(
+      180deg,
+      #080808 0%,
+      #10090a 50%,
+      #080808 100%
+    );
+}
 .hero-content {
   max-width: 850px;
   margin: auto;
@@ -155,17 +182,19 @@ nav {
 
 .btn {
   display: inline-block;
-  padding: 13px 25px;
-  border-radius: 5px;
-  background: var(--red);
+  padding: 14px 28px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #ed2638, #b91528);
   color: white;
   font-weight: bold;
-  transition: .3s;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 20px rgba(237, 38, 56, 0.15);
 }
 
 .btn:hover {
-  background: #bd1729;
-  transform: translateY(-3px);
+  background: linear-gradient(135deg, #ff394b, #d51b30);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 28px rgba(237, 38, 56, 0.3);
 }
 
 .btn-outline {
@@ -186,16 +215,19 @@ section {
 
 .section-heading {
   text-align: center;
-  margin-bottom: 48px;
+  margin-bottom: 55px;
 }
 
 .section-heading h2 {
-  font-size: clamp(28px, 5vw, 40px);
+  font-size: clamp(30px, 5vw, 44px);
+  font-weight: 800;
+  letter-spacing: -1px;
 }
 
 .section-heading p {
   color: var(--muted);
-  margin-top: 10px;
+  margin-top: 12px;
+  font-size: 16px;
 }
 
 /* SERVICES */
@@ -207,20 +239,40 @@ section {
 }
 
 .card {
-  padding: 30px;
-  background: var(--surface);
+  padding: 32px;
+  background: linear-gradient(145deg, #151515, #0e0e0e);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  transition: .3s;
+  border-radius: 14px;
+  transition: all 0.35s ease;
+  position: relative;
+  overflow: hidden;
 }
 
 .card:hover {
   border-color: var(--red);
-  transform: translateY(-6px);
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 15px 40px rgba(237, 38, 56, 0.22);
 }
 
 .icon {
-  font-size: 32px;
+  font-size: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 65px;
+  height: 65px;
+  background: rgba(237, 38, 56, 0.10);
+  border: 1px solid rgba(237, 38, 56, 0.25);
+  border-radius: 14px;
+  margin-bottom: 8px;
+  transition: all 0.3s ease;
+}
+
+.icon:hover {
+  background: rgba(237, 38, 56, 0.20);
+  border-color: var(--red);
+  transform: scale(1.10);
+  box-shadow: 0 0 22px rgba(237, 38, 56, 0.25);
 }
 
 .card h3 {
@@ -240,12 +292,18 @@ section {
 }
 
 .project {
-  background: #151515;
+  background: linear-gradient(145deg, #171717, #0d0d0d);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 30px;
+  border-radius: 14px;
+  padding: 32px;
+  transition: all 0.35s ease;
 }
 
+.project:hover {
+  border-color: var(--red);
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 15px 40px rgba(237, 38, 56, 0.22);
+}
 .project h3 {
   margin-bottom: 10px;
 }
@@ -268,9 +326,23 @@ section {
 /* ABOUT */
 
 .about-content {
-  max-width: 750px;
+  max-width: 800px;
   text-align: center;
   margin: auto;
+  padding: 35px;
+  background: linear-gradient(145deg, #151515, #0c0c0c);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.about-content {
+  transition: all 0.35s ease;
+}
+
+.about-content:hover {
+  border-color: var(--red);
+  box-shadow: 0 12px 35px rgba(237, 38, 56, 0.18);
+  transform: translateY(-5px);
 }
 
 .about-content p {
@@ -282,9 +354,13 @@ section {
 
 .contact {
   background:
-    radial-gradient(ellipse at center,
-    rgba(190,20,40,.18), transparent 70%);
+    radial-gradient(
+      ellipse at center,
+      rgba(237, 38, 56, 0.20),
+      transparent 70%
+    );
   text-align: center;
+  padding: 110px 0;
 }
 
 .contact p {
@@ -296,19 +372,40 @@ section {
 /* FOOTER */
 
 footer {
-  padding: 30px 0;
+  padding: 45px 0;
   text-align: center;
   border-top: 1px solid var(--border);
-  color: #777;
+  background: #050505;
+  color: #888;
   font-size: 13px;
 }
 
 footer .logo {
-  margin-bottom: 10px;
-  font-size: 21px;
+  margin-bottom: 12px;
+  font-size: 24px;
+  letter-spacing: 1px;
+}
+
+/* SCROLL ANIMATIONS */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-content {
+  animation: fadeUp 1s ease forwards;
 }
 
 /* RESPONSIVE */
+
 
 @media(max-width: 768px) {
   .menu-btn {
@@ -326,6 +423,7 @@ footer .logo {
     padding: 25px 5%;
     gap: 20px;
     border-bottom: 1px solid var(--border);
+    z-index: 100;
   }
 
   .nav-links.open {
@@ -352,6 +450,12 @@ footer .logo {
 
   .hero h1 {
     letter-spacing: -1px;
+    font-size: clamp(32px, 9vw, 44px);
+  }
+
+  .buttons {
+    flex-direction: column;
+    align-items: center;
   }
 }
 
@@ -359,8 +463,10 @@ footer .logo {
   *, *::before, *::after {
     scroll-behavior: auto !important;
     transition: none !important;
+    animation: none !important;
   }
 }
+
 </style>
 </head>
 
@@ -396,28 +502,25 @@ footer .logo {
 <div class="hero" id="home">
   <div class="container hero-content">
 
-    <span class="tag">
-      AI-POWERED DIGITAL INNOVATION
-    </span>
+    <span class="tag">WELCOME TO NEXORA AI</span>
 
     <h1>
-      Ideas Into<br>
-      <span class="red">Intelligent</span> Solutions.
+      Building The<br>
+      <span class="red">Future With AI.</span>
     </h1>
 
     <p>
-      Exploring the future of technology through
-      artificial intelligence, creative development
-      and practical digital solutions.
+      We transform ideas into intelligent digital solutions
+      through AI, web development, programming and automation.
     </p>
 
     <div class="buttons">
       <a href="#services" class="btn">
-        Explore Services →
+        Explore Our Services →
       </a>
 
       <a href="#contact" class="btn btn-outline">
-        Contact Us
+        Let's Connect
       </a>
     </div>
 
